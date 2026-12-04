@@ -1,0 +1,10 @@
+ student_id | student_name  | curriculum | term_year | season | target_course_id | missing_prerequisite_group |   alternatives_not_yet_passed    
+------------+---------------+------------+-----------+--------+------------------+----------------------------+----------------------------------
+    2024005 | Youssef Tarek | CS-2021    |      2027 | Spring |                5 |                          1 | Data Structures
+    2025001 | Laila Samir   | CS-2025    |      2027 | Spring |                5 |                          1 | Data Structures and Algorithms I
+    2025002 | Karim Fathy   | CS-2025    |      2027 | Spring |                5 |                          1 | Data Structures and Algorithms I
+    2025003 | Hana Mostafa  | CS-2025    |      2027 | Spring |                5 |                          1 | Data Structures and Algorithms I
+    2025004 | Mariam Ali    | CS-2025    |      2027 | Spring |                5 |                          1 | Data Structures and Algorithms I
+    2025005 | Tamer Nabil   | CS-2025    |      2027 | Spring |                5 |                          1 | Data Structures and Algorithms I
+(6 rows)
+

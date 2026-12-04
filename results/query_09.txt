@@ -1,0 +1,10 @@
+ student_id | student_name  | curriculum | missing_corequisite_group | alternatives_not_passed_or_taken_this_term 
+------------+---------------+------------+---------------------------+--------------------------------------------
+    2024005 | Youssef Tarek | CS-2021    |                         2 | Computer Networks
+    2025001 | Laila Samir   | CS-2025    |                         2 | Algorithms
+    2025002 | Karim Fathy   | CS-2025    |                         2 | Algorithms
+    2025003 | Hana Mostafa  | CS-2025    |                         2 | Algorithms
+    2025004 | Mariam Ali    | CS-2025    |                         2 | Algorithms
+    2025005 | Tamer Nabil   | CS-2025    |                         2 | Algorithms
+(6 rows)
+

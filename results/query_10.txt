@@ -1,0 +1,4 @@
+ curriculum | cycle_path 
+------------+------------
+(0 rows)
+

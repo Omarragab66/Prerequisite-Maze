@@ -1,0 +1,13 @@
+# Temporary files created while generating or reviewing reports
+tmp/
+__pycache__/
+*.py[cod]
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# PostgreSQL password files must never be committed
+.pgpass
+*.env

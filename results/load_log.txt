@@ -1,0 +1,152 @@
+[2026-12-04 16:16:23] run_all.sh started (server localhost:5432, user postgres, database prerequisite_maze)
+[2026-12-04 16:16:23] STEP: Create schema  (database/01_schema.sql)
+[2026-12-04 16:16:24]   OK
+[2026-12-04 16:16:24] STEP: Check schema constraints  (database/schema_tests.sql)
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:40: NOTICE:  PASS  equivalence lower>=higher  -> new row for relation "course_equivalence" violates check constraint "ck_course_equivalence_order"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:42: NOTICE:  PASS  equivalence course with itself  -> new row for relation "course_equivalence" violates check constraint "ck_course_equivalence_order"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:44: NOTICE:  PASS  term end before start  -> new row for relation "term" violates check constraint "ck_term_dates"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:46: NOTICE:  PASS  bad season  -> new row for relation "term" violates check constraint "ck_term_season"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:48: NOTICE:  PASS  time slot end before start  -> new row for relation "time_slot" violates check constraint "ck_time_slot_duration"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:50: NOTICE:  PASS  room capacity zero  -> new row for relation "room" violates check constraint "ck_room_capacity"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:52: NOTICE:  PASS  withdrawn with a grade  -> new row for relation "registration" violates check constraint "ck_registration_status_grade"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:54: NOTICE:  PASS  completed without a grade  -> new row for relation "registration" violates check constraint "ck_registration_status_grade"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:56: NOTICE:  PASS  grade above 100  -> new row for relation "registration" violates check constraint "ck_registration_grade_range"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:59: NOTICE:  PASS  B13: course not in student curriculum (course 2 is not in 2024)  -> Student 4 cannot register for course 2: it is neither in the student's curriculum nor equivalent to a course in it (B13)
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:61: NOTICE:  PASS  B3: section is full (capacity 2, 2 registered)  -> Section 2026-Fall course 1 #1 is full (capacity 2)
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:63: NOTICE:  PASS  B3: section capacity above room capacity  -> Cannot set capacity 5 : smallest room used by the section holds only 2
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:65: NOTICE:  PASS  B3: section capacity below active registrations  -> Cannot set capacity 1 : section already has 2 active registrations
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:67: NOTICE:  PASS  B3: room shrinks below section capacity  -> Room A-101 cannot shrink to 1: a section with capacity 2 meets there
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:70: NOTICE:  PASS  B3: new meeting in a room that is too small  -> Room A-101 holds 2 but the section capacity is 10
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:73: NOTICE:  PASS  B10: prerequisite member (course 3) is not in the 2021 curriculum  -> insert or update on table "prerequisite_group_member" violates foreign key constraint "fk_pgm_member_curriculum_course"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:76: NOTICE:  PASS  B11: course is its own prerequisite  -> new row for relation "prerequisite_group_member" violates check constraint "ck_pgm_not_self"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:78: NOTICE:  PASS  B12: same section twice in same slot  -> duplicate key value violates unique constraint "pk_section_meeting"
+ must_fail 
+-----------
+ 
+(1 row)
+
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  withdrawal frees a seat for another student
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  registration accepted through an equivalent course (B13)
+psql:C:/Users/lenovo/OneDrive/Desktop/Prerequisite-Maze/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  deliberate room double booking is accepted (D13)
+[2026-12-04 16:16:24]   OK
+[2026-12-04 16:16:24] STEP: Load sample data  (database/02_data.sql)
+[2026-12-04 16:16:24]   OK
+[2026-12-04 16:16:24] Row counts after loading:
+        table_name         | rows 
+---------------------------+------
+ course                    |   18
+ course_equivalence        |    1
+ course_version            |   23
+ curriculum_course         |   34
+ curriculum_version        |    3
+ instructor                |    8
+ prerequisite_group        |   34
+ prerequisite_group_member |   37
+ program                   |    2
+ registration              |  124
+ room                      |   10
+ section                   |   40
+ section_meeting           |   79
+ student                   |   16
+ term                      |    9
+ time_slot                 |   13
+(16 rows)
+
+[2026-12-04 16:16:25] STEP: Run queries  (database/03_queries.sql)
+Q1: Students blocked from Spring 2027 Databases (course 5, section 1) by missing prerequisites
+Q2: Curriculum courses with no future offering that block a student from graduation
+Q3: Room and time double bookings
+Q4: Students who can still graduate if course 14 is cancelled
+Q5: Student attempt summary
+Q6: Open seats in current and future sections
+Q7: Instructor double bookings
+Q8: Equivalent courses across curriculum versions
+Q9: Students missing co-requisites for Spring 2027 Software Engineering (course 9, section 1)
+Q10: Indirect prerequisite cycles (expected: no rows)
+[2026-12-04 16:16:25]   OK
+[2026-12-04 16:16:25] run_all.sh finished successfully

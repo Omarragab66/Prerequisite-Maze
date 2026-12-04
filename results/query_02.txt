@@ -1,0 +1,9 @@
+ unavailable_course_id | unavailable_course | curriculum |           blocked_students           | affected_student_count 
+-----------------------+--------------------+------------+--------------------------------------+------------------------
+                     8 | Computer Networks  | CS-2021    | Youssef Tarek                        |                      1
+                    10 | Calculus I         | CS-2025    | Karim Fathy                          |                      1
+                    10 | Calculus I         | IS-2023    | Mostafa Reda                         |                      1
+                    11 | Linear Algebra     | CS-2021    | Youssef Tarek                        |                      1
+                    12 | Web Development    | CS-2025    | Karim Fathy, Mariam Ali, Tamer Nabil |                      3
+(5 rows)
+

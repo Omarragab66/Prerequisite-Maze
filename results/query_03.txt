@@ -1,0 +1,5 @@
+ term_year | season | building | room_number | day_of_week | overlap_starts | overlap_ends | course_a | section_a | course_a_starts | course_a_ends | course_b | section_b | course_b_starts | course_b_ends 
+-----------+--------+----------+-------------+-------------+----------------+--------------+----------+-----------+-----------------+---------------+----------+-----------+-----------------+---------------
+      2026 | Fall   | A        | 102         | Sunday      | 09:00:00       | 10:30:00     |        6 |         1 | 09:00:00        | 10:30:00      |        9 |         1 | 09:00:00        | 10:30:00
+(1 row)
+

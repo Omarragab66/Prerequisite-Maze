@@ -1,0 +1,6 @@
+ curriculum | course_id | course_code |    curriculum_course     | equivalent_course_id | equivalent_course_code |    equivalent_course     | equivalent_is_in_curricula 
+------------+-----------+-------------+--------------------------+----------------------+------------------------+--------------------------+----------------------------
+ CS-2021    |        13 | CS250       | Systems Analysis         |                   14 | CSC250                 | Requirements Engineering | CS-2025
+ CS-2025    |        14 | CSC250      | Requirements Engineering |                   13 | CS250                  | Systems Analysis         | CS-2021
+(2 rows)
+
