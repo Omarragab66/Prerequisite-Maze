@@ -114,7 +114,7 @@ You should also find saved outputs from `query_01.txt` through `query_10.txt` in
 | Q1 | Which students are blocked from a selected section by missing prerequisites? |
 | Q2 | Which unpassed required courses have no future offering and block graduation? |
 | Q3 | Which rooms are double booked? |
-| Q4 | Which students still have all unmet requirements available after cancelling a course? |
+| Q4 | Which students still have every unmet requirement available after cancelling a course? This is an availability check, not a term-by-term graduation plan. |
 | Q5 | How many attempts, failures, withdrawals, and passes does each student have? |
 | Q6 | Which current and future sections have available seats? |
 | Q7 | Which instructors are double booked? |
@@ -124,7 +124,7 @@ You should also find saved outputs from `query_01.txt` through `query_10.txt` in
 
 ## Important Design Rules
 
-- A passed course means a completed registration with a grade of **60 or higher**.
+- A passed course means a completed registration with a grade of **60 or higher**; for prerequisite checks, its term must end before the target term starts.
 - A withdrawal remains in the history but does not occupy a seat or count as a completed attempt.
 - A student may register only for a course in their curriculum, or for an equivalent course.
 - Capacity is checked by triggers against both registrations and the capacity of every room used by the section.

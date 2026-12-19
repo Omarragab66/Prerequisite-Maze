@@ -10,21 +10,30 @@
 \pset null '(null)'
 
 -- Q1. Students who are not registered for the selected section and have an
--- unsatisfied prerequisite group. A group is OR; groups are AND.
+-- unsatisfied prerequisite group. A group is OR; groups are AND. A passed
+-- prerequisite must have ended before the target term starts.
 \o results/query_01.txt
 \echo 'Q1: Students blocked from Spring 2027 Databases (course 5, section 1) by missing prerequisites'
-WITH passed_courses AS (
-    SELECT DISTINCT r.student_id, r.course_id
-    FROM registration r
-    WHERE r.registration_status = 'completed'
-      AND r.grade >= 60
-), target_section AS (
-    SELECT s.term_year, s.season, s.course_id, s.section_number
+WITH target_section AS (
+    SELECT s.term_year, s.season, s.course_id, s.section_number,
+           target_term.start_date AS target_term_start_date
     FROM section s
+    JOIN term target_term
+      ON target_term.term_year = s.term_year
+     AND target_term.season = s.season
     WHERE s.term_year = 2027
       AND s.season = 'Spring'
       AND s.course_id = 5
       AND s.section_number = 1
+), passed_courses AS (
+    SELECT DISTINCT r.student_id, r.course_id,
+           passed_term.end_date AS passed_term_end_date
+    FROM registration r
+    JOIN term passed_term
+      ON passed_term.term_year = r.term_year
+     AND passed_term.season = r.season
+    WHERE r.registration_status = 'completed'
+      AND r.grade >= 60
 )
 SELECT st.student_id,
        st.student_name,
@@ -71,6 +80,7 @@ WHERE NOT EXISTS (
           FROM prerequisite_group_member satisfied_member
           JOIN passed_courses passed
             ON passed.student_id = st.student_id
+           AND passed.passed_term_end_date < ts.target_term_start_date
            AND (
                 passed.course_id = satisfied_member.member_course_id
                 OR EXISTS (
@@ -220,11 +230,12 @@ ORDER BY a.term_year, a.season, a.building, a.room_number,
          a.day_of_week, overlap_starts, course_a, course_b;
 \o
 
--- Q4. Graduation outlook if course 14 (Requirements Engineering) is cancelled.
--- Compare the baseline schedule with the schedule after removing that course's
--- future sections; an equivalent course remains an alternative if available.
+-- Q4. Requirement-availability outlook if course 14 (Requirements Engineering)
+-- is cancelled. Compare the baseline with the schedule after removing that
+-- course's future sections; an equivalent course remains an alternative if
+-- available. This is an availability check, not a term-by-term graduation plan.
 \o results/query_04.txt
-\echo 'Q4: Students who can still graduate if course 14 is cancelled'
+\echo 'Q4: Students whose unmet requirements remain available if course 14 is cancelled'
 WITH parameters AS (
     SELECT 14::integer AS cancelled_course_id
 ), equivalence_pairs AS (
@@ -317,7 +328,7 @@ SELECT st.student_id,
        st.student_name,
        p.cancelled_course_id,
        cancel_cv.title AS cancelled_course,
-       (cs.student_id IS NULL) AS can_still_graduate_under_future_schedule,
+       (cs.student_id IS NULL) AS all_unmet_requirements_still_available,
        COALESCE(bs.baseline_unavailable_requirements, 'none') AS blockers_before_cancellation,
        COALESCE(cs.unavailable_after_cancellation, 'none') AS blockers_after_cancellation,
        COALESCE(ns.newly_blocked_requirements, 'none') AS newly_blocked_by_cancellation
@@ -450,23 +461,31 @@ ORDER BY curriculum, current_cc.course_id, equivalent_cc.course_id;
 \o
 
 -- Q9. Students who are not registered for a selected section and have an
--- unsatisfied co-requisite group. A co-requisite is met by a passed course
--- (including a direct equivalent) or a non-withdrawn registration in the
--- same term. Groups are AND; members inside one group are OR.
+-- unsatisfied co-requisite group. A co-requisite is met by a course passed
+-- before the target term (including a direct equivalent) or a non-withdrawn
+-- registration in the same term. Groups are AND; members inside one group are OR.
 \o results/query_09.txt
 \echo 'Q9: Students missing co-requisites for Spring 2027 Software Engineering (course 9, section 1)'
-WITH passed_courses AS (
-    SELECT DISTINCT r.student_id, r.course_id
-    FROM registration r
-    WHERE r.registration_status = 'completed'
-      AND r.grade >= 60
-), target_section AS (
-    SELECT s.term_year, s.season, s.course_id, s.section_number
+WITH target_section AS (
+    SELECT s.term_year, s.season, s.course_id, s.section_number,
+           target_term.start_date AS target_term_start_date
     FROM section s
+    JOIN term target_term
+      ON target_term.term_year = s.term_year
+     AND target_term.season = s.season
     WHERE s.term_year = 2027
       AND s.season = 'Spring'
       AND s.course_id = 9
       AND s.section_number = 1
+), passed_courses AS (
+    SELECT DISTINCT r.student_id, r.course_id,
+           passed_term.end_date AS passed_term_end_date
+    FROM registration r
+    JOIN term passed_term
+      ON passed_term.term_year = r.term_year
+     AND passed_term.season = r.season
+    WHERE r.registration_status = 'completed'
+      AND r.grade >= 60
 )
 SELECT st.student_id,
        st.student_name,
@@ -513,6 +532,7 @@ WHERE NOT EXISTS (
                 EXISTS (
                     SELECT 1 FROM passed_courses passed
                     WHERE passed.student_id = st.student_id
+                      AND passed.passed_term_end_date < ts.target_term_start_date
                       AND (passed.course_id = satisfied_member.member_course_id
                            OR EXISTS (
                                SELECT 1 FROM course_equivalence ce
