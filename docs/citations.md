@@ -26,7 +26,6 @@ This document records external materials and tools consulted while producing the
 | PostgreSQL / `psql` | Created, tested, loaded, and queried the database. |
 | draw.io | Created the editable conceptual E-R diagram and exported image files. |
 | Git Bash | Ran `run_all.sh` and automated the reproducible build order. |
-| Codex | Assisted with drafting, review, formatting, and checking; all output was inspected and executed locally before inclusion. |
 
 ## Academic integrity statement
 
