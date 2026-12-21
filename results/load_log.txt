@@ -1,7 +1,7 @@
-[2026-12-19 15:46:39] run_all.sh started (server localhost:5432, user postgres, database prerequisite_maze)
-[2026-12-19 15:46:39] STEP: Create schema  (database/01_schema.sql)
-[2026-12-19 15:46:40]   OK
-[2026-12-19 15:46:40] STEP: Check schema constraints  (database/schema_tests.sql)
+[2026-12-21 06:56:17] run_all.sh started (server localhost:5432, user postgres, database prerequisite_maze)
+[2026-12-21 06:56:17] STEP: Create schema  (database/01_schema.sql)
+[2026-12-21 06:56:18]   OK
+[2026-12-21 06:56:18] STEP: Check schema constraints  (database/schema_tests.sql)
 psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sql:40: NOTICE:  PASS  equivalence lower>=higher  -> new row for relation "course_equivalence" violates check constraint "ck_course_equivalence_order"
  must_fail 
 -----------
@@ -113,10 +113,10 @@ psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sq
 psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  withdrawal frees a seat for another student
 psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  registration accepted through an equivalent course (B13)
 psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sql:102: NOTICE:  PASS  deliberate room double booking is accepted (D13)
-[2026-12-19 15:46:40]   OK
-[2026-12-19 15:46:40] STEP: Load sample data  (database/02_data.sql)
-[2026-12-19 15:46:40]   OK
-[2026-12-19 15:46:41] Row counts after loading:
+[2026-12-21 06:56:19]   OK
+[2026-12-21 06:56:19] STEP: Load sample data  (database/02_data.sql)
+[2026-12-21 06:56:19]   OK
+[2026-12-21 06:56:19] Row counts after loading:
         table_name         | rows 
 ---------------------------+------
  course                    |   18
@@ -137,7 +137,7 @@ psql:E:/Level 4/Information Modelling/Prerequisite-Maze/database/schema_tests.sq
  time_slot                 |   13
 (16 rows)
 
-[2026-12-19 15:46:41] STEP: Run queries  (database/03_queries.sql)
+[2026-12-21 06:56:19] STEP: Run queries  (database/03_queries.sql)
 Q1: Students blocked from Spring 2027 Databases (course 5, section 1) by missing prerequisites
 Q2: Curriculum courses with no future offering that block a student from graduation
 Q3: Room and time double bookings
@@ -148,5 +148,5 @@ Q7: Instructor double bookings
 Q8: Equivalent courses across curriculum versions
 Q9: Students missing co-requisites for Spring 2027 Software Engineering (course 9, section 1)
 Q10: Indirect prerequisite cycles (expected: no rows)
-[2026-12-19 15:46:41]   OK
-[2026-12-19 15:46:41] run_all.sh finished successfully
+[2026-12-21 06:56:20]   OK
+[2026-12-21 06:56:20] run_all.sh finished successfully
